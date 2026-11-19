@@ -1,0 +1,93 @@
+
+/* Main application */
+.stApp {
+    background: #0b1020;
+    color: #e5e7eb;
+}
+
+/* Hide default Streamlit header */
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #111a2e;
+    border-right: 1px solid #26334d;
+}
+
+/* Main heading */
+.hero-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-top: -10px;
+}
+
+/* Dashboard cards */
+.metric-card {
+    background: linear-gradient(135deg, #17243d, #17213a);
+    border: 1px solid #293957;
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 105px;
+}
+
+.metric-label {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.metric-value {
+    color: #e2e8f0;
+    font-size: 25px;
+    font-weight: 750;
+    margin-top: 7px;
+}
+
+/* Section headings */
+.section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+/* Info panels */
+.info-panel {
+    background: #131e33;
+    border: 1px solid #293957;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 18px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #94a3b8;
+}
+
+/* Inputs */
+.stTextInput input,
+.stNumberInput input {
+    background: #17243d;
+    color: white;
+    border-radius: 8px;
+}

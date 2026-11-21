@@ -5,7 +5,8 @@ from algorithms import (
     factorial_trace,
     fibonacci_trace,
     binary_search_trace,
-    merge_sort_trace
+    merge_sort_trace,
+    quick_sort_trace
 )
 
 # ---------------- PAGE CONFIG ----------------
@@ -36,7 +37,8 @@ algorithm = st.sidebar.selectbox(
         "Factorial",
         "Fibonacci",
         "Binary Search",
-        "Merge Sort"
+        "Merge Sort",
+        "Quick Sort"
     ]
 )
 
@@ -92,6 +94,15 @@ descriptions = {
         "Sorts an array by dividing it into smaller parts and merging them.",
         "O(n log n)", "O(n)",
         "T(n) = 2T(n/2) + O(n)"
+    ),
+
+    "Quick Sort": (
+        "Divide and Conquer",
+        "Sorts an array by selecting a pivot and recursively "
+        "partitioning elements around it.",
+        "O(n log n) Average",
+        "O(n) Worst-case",
+        "T(n) = T(k) + T(n-k-1) + O(n)"
     )
 }
 
@@ -169,7 +180,7 @@ elif algorithm == "Binary Search":
             st.error("Enter valid comma-separated integers.")
             st.stop()
 
-else:
+elif algorithm == "Merge Sort":
     array_text = st.text_input(
         "Enter array to sort (comma separated)",
         "38,27,43,3,9,82,10"
@@ -185,6 +196,32 @@ else:
                 raise ValueError
 
             result, nodes, edges, trace = merge_sort_trace(arr)
+
+        except ValueError:
+            st.error("Enter valid comma-separated integers.")
+            st.stop()
+else:
+    array_text = st.text_input(
+        "Enter array to sort (comma separated)",
+        "10,7,8,9,1,5"
+    )
+
+    run = st.button(
+        "▶ Execute Algorithm",
+        use_container_width=True
+    )
+
+    if run:
+        try:
+            arr = [
+                int(x.strip())
+                for x in array_text.split(",")
+            ]
+
+            if not arr:
+                raise ValueError
+
+            result, nodes, edges, trace = quick_sort_trace(arr)
 
         except ValueError:
             st.error("Enter valid comma-separated integers.")
@@ -229,7 +266,7 @@ if run:
         else:
             st.success(f"Target found at index {result}.")
 
-    elif algorithm == "Merge Sort":
+    elif algorithm in ["Merge Sort", "Quick Sort"]:
         st.success(f"Sorted array: {result}")
 
     else:
@@ -321,7 +358,18 @@ if run:
         st.markdown("**Recurrence Relation**")
 
         st.latex(recurrence)
+        if algorithm == "Quick Sort":
+            st.markdown(
+                """
+                **Case Analysis**
 
+                - Best Case: O(n log n)
+                - Average Case: O(n log n)
+                - Worst Case: O(n²)
+                - Average Auxiliary Space: O(log n)
+                - Worst Auxiliary Space: O(n)
+                """
+            )
         st.markdown("**Asymptotic Complexity**")
 
         st.markdown(
@@ -351,10 +399,18 @@ if run:
                 "by half, resulting in logarithmic time complexity."
             )
 
+        elif algorithm == "Merge Sort":
+            st.info(
+                "The array is divided into two equal halves "
+                "and then merged. Each level requires linear work."
+            )
+
         else:
             st.info(
-                "The array is divided into two halves and then merged. "
-                "Each level requires linear merging work."
+                "Quick Sort partitions the array around a pivot "
+                "and recursively sorts the resulting subarrays. "
+                "Its average time complexity is O(n log n), "
+                "but its worst-case time complexity is O(n²)."
             )
 
     # ---------------- CALL DETAILS ----------------

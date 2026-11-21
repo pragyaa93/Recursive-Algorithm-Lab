@@ -147,3 +147,50 @@ def merge_sort_trace(arr):
     result = solve(arr)
 
     return result, nodes, edges, trace
+
+
+def quick_sort_trace(arr):
+    nodes, edges, trace = [], [], []
+
+    def solve(items, depth=0, parent=None):
+        node_id = len(nodes)
+
+        if len(items) <= 1:
+            label = f"QuickSort({items})"
+        else:
+            label = f"QuickSort({items})\\nPivot={items[-1]}"
+
+        nodes.append(label)
+
+        if parent is not None:
+            edges.append((parent, node_id))
+
+        trace_index = len(trace)
+
+        trace.append({
+            "call": label.replace("\\n", " | "),
+            "depth": depth,
+            "result": None
+        })
+
+        if len(items) <= 1:
+            result = items[:]
+
+        else:
+            pivot = items[-1]
+
+            left = [x for x in items[:-1] if x <= pivot]
+            right = [x for x in items[:-1] if x > pivot]
+
+            sorted_left = solve(left, depth + 1, node_id)
+            sorted_right = solve(right, depth + 1, node_id)
+
+            result = sorted_left + [pivot] + sorted_right
+
+        trace[trace_index]["result"] = result
+
+        return result
+
+    result = solve(arr)
+
+    return result, nodes, edges, trace
